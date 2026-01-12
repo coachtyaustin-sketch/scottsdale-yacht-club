@@ -10,6 +10,7 @@ export default function Home() {
     <div className="min-h-screen bg-background overflow-x-hidden">
       <Header />
       <Opening />
+      <Feeling />
       <Atmosphere />
       <WhatThisIs />
       <Objects />
@@ -79,9 +80,29 @@ function Opening() {
   );
 }
 
+function Feeling() {
+  return (
+    <section className="py-20 md:py-28 px-6 md:px-10 lg:px-14 grain" data-testid="section-feeling">
+      <div className="max-w-2xl mx-auto text-center">
+        <motion.p
+          className="font-display text-2xl md:text-3xl lg:text-4xl text-navy leading-snug italic"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          data-testid="text-feeling"
+        >
+          You built a good life.<br />
+          <span className="text-navy/70">Now live one.</span>
+        </motion.p>
+      </div>
+    </section>
+  );
+}
+
 function Atmosphere() {
   return (
-    <section className="relative py-16 md:py-24 grain" data-testid="section-atmosphere">
+    <section className="relative py-12 md:py-20 grain" data-testid="section-atmosphere">
       <div className="max-w-4xl mx-auto px-6 md:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -97,6 +118,18 @@ function Atmosphere() {
           />
         </motion.div>
       </div>
+      
+      <motion.div 
+        className="max-w-xl mx-auto text-center mt-10 md:mt-14 px-6"
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.7, delay: 0.3 }}
+        viewport={{ once: true }}
+      >
+        <p className="font-sans text-sm md:text-base text-navy/60 leading-relaxed" data-testid="text-atmosphere-caption">
+          More stories. More sun. More of whatever makes you feel alive.
+        </p>
+      </motion.div>
     </section>
   );
 }
@@ -111,9 +144,11 @@ function WhatThisIs() {
           transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <p className="font-display text-xl md:text-2xl text-navy leading-relaxed text-balance" data-testid="text-what-statement">
-            A place for people with good lives who want more range. 
-            Movement and cocktails. Sun and water. No projects.
+          <p className="font-display text-xl md:text-2xl text-navy leading-relaxed" data-testid="text-what-statement">
+            For people who earned their seat at the table—and now want to leave it once in a while.
+          </p>
+          <p className="font-sans text-sm text-navy/50 mt-6" data-testid="text-what-subtext">
+            Laugh harder. Love bigger. Stop saving the good wine.
           </p>
         </motion.div>
       </div>
@@ -135,11 +170,11 @@ function Objects() {
           <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-4">
             Objects
           </p>
-          <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-6" data-testid="text-objects-description">
-            Things that last. Things that get better.
+          <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-4" data-testid="text-objects-description">
+            Things for people who show up.
           </p>
-          <p className="font-sans text-sm text-navy/60" data-testid="text-objects-detail">
-            Hats, bags, and other artifacts arrive quietly.
+          <p className="font-sans text-sm text-navy/50" data-testid="text-objects-detail">
+            Hats. Bags. Things that go places with you.
           </p>
         </motion.div>
         
@@ -190,8 +225,11 @@ function Access() {
             <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
               Access
             </p>
-            <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-8" data-testid="text-access-statement">
-              Membership is quiet. Introduction or inquiry.
+            <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-3" data-testid="text-access-statement">
+              Membership is quiet.
+            </p>
+            <p className="font-sans text-sm text-navy/50 mb-8" data-testid="text-access-subtext">
+              By introduction or inquiry.
             </p>
             <a 
               href="mailto:hello@scottsdaleyachtclub.com" 
@@ -219,7 +257,16 @@ function Continuity() {
           viewport={{ once: true }}
           data-testid="text-continuity"
         >
-          Objects and experiences arrive when they arrive.
+          Experiences and objects arrive when they arrive.
+        </motion.p>
+        <motion.p
+          className="font-sans text-xs text-navy/40 mt-4"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.9, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          No schedule. No pressure. Just more life.
         </motion.p>
       </div>
     </section>
