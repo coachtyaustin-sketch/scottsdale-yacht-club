@@ -1,0 +1,150 @@
+Create a place-first lifestyle website for a brand called Scottsdale Yacht Club.
+
+This is not an ecommerce store and not a content site.
+It should feel like a real place that exists somewhere between sun, water, desert, and time.
+
+BRAND ESSENCE
+
+Scottsdale Yacht Club is a desert born yacht club for people with good lives who want more range, movement, and experiences without turning life into a project.
+
+The audience is 40+, upper middle class, intelligent, confident, and allergic to hype, hustle, therapy language, and self help.
+
+The site must feel:
+
+Calm
+
+Luxurious without being flashy
+
+Fun in a restrained way
+
+Curious
+
+Settled
+
+Iconic
+
+If it feels like it’s trying too hard, it’s wrong.
+
+TONE AND LANGUAGE RULES
+
+Minimal copy
+
+Short declarative sentences
+
+No motivational language
+
+No self improvement terms
+
+No explaining concepts
+
+No hype
+
+No urgency
+
+No calls to “transform” or “optimize”
+
+The writing should feel like an adult who has lived.
+
+VISUAL DIRECTION
+
+Sun faded blues, sand, soft whites
+
+Space and negative space
+
+Real environments, not models
+
+Movement, water, distance
+
+Imperfect, lived-in feeling
+
+Nothing glossy or corporate
+
+Think: quiet luxury, not aspirational luxury.
+
+SITE STRUCTURE (DO NOT LABEL SECTIONS TRADITIONALLY)
+
+Opening Section
+
+One striking visual
+
+One short statement
+
+No CTA button
+
+Atmosphere
+
+Full-width imagery
+
+Minimal text
+
+Suggest a place, not a product
+
+What This Is
+
+2–3 sentences max
+
+No explanation of systems or methods
+
+Focus on movement and experiences
+
+Objects
+
+Minimal physical merchandise shown quietly
+
+Treated as artifacts, not products
+
+Access
+
+Implies membership without selling it
+
+Calm language
+
+No pricing pressure
+
+Continuity
+
+Suggests ongoing drops, experiences, and rhythm
+
+No schedule
+
+No promises
+
+Footer
+
+Sparse
+
+Timeless
+
+Feels established
+
+WHAT TO AVOID COMPLETELY
+
+Product grids
+
+Sales language
+
+Feature lists
+
+Testimonials
+
+Popups
+
+Email capture pressure
+
+Explainers
+
+FAQs
+
+OVERALL GOAL
+
+When someone lands on this site, they should feel:
+“I don’t fully get this… but I want to stay.”
+
+Curiosity is the conversion.
+
+FINAL INSTRUCTION
+
+Design the site so it feels better with fewer words.
+If something can be removed and still works, remove it.
+
+Scottsdale Yacht Club should feel like it has been here for years and will still be here years from now.
