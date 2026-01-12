@@ -9,6 +9,7 @@ import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
+import heroBackground from "@assets/generated_images/cinematic_desert_lake_golden_hour.png";
 
 export default function Home() {
   return (
@@ -65,53 +66,63 @@ function HeroSection() {
     target: ref,
     offset: ["start start", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const boxY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden" data-testid="section-hero">
       <motion.div 
         className="absolute inset-0"
-        style={{ y }}
+        style={{ y, scale }}
       >
         <img
-          src={sunsetScene}
-          alt="Scottsdale Yacht Club vintage illustration"
-          className="h-full w-full object-cover object-center scale-110"
+          src={heroBackground}
+          alt="Desert lake at golden hour"
+          className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/50" />
+        <div className="absolute inset-0 bg-black/20" />
       </motion.div>
       
-      <motion.div 
-        className="absolute inset-0 flex flex-col items-center justify-center px-6"
-        style={{ opacity }}
-      >
-        <motion.img
-          src={logoSimple}
-          alt="Scottsdale Yacht Club"
-          className="w-64 md:w-80 lg:w-96 h-auto invert brightness-0 opacity-90"
-          initial={{ opacity: 0, y: 30 }}
+      <div className="absolute inset-0 flex items-center justify-center px-6">
+        <motion.div 
+          className="bg-white/95 backdrop-blur-sm px-12 py-14 md:px-20 md:py-20 lg:px-28 lg:py-24 shadow-2xl"
+          style={{ y: boxY }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          data-testid="img-hero-logo"
-        />
-        <motion.p
-          className="mt-8 font-sans text-sm tracking-[0.3em] text-white/70 uppercase"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
+          transition={{ duration: 1, ease: "easeOut" }}
         >
-          Desert Surf & Sunsets
-        </motion.p>
-      </motion.div>
+          <motion.img
+            src={logoSimple}
+            alt="Scottsdale Yacht Club"
+            className="w-56 md:w-72 lg:w-80 h-auto mx-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            data-testid="img-hero-logo"
+          />
+          <motion.p
+            className="mt-6 font-sans text-xs tracking-[0.25em] text-navy/50 uppercase text-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+          >
+            Desert Surf & Sunsets
+          </motion.p>
+        </motion.div>
+      </div>
 
       <motion.div 
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1.2, repeat: Infinity, repeatType: "reverse", repeatDelay: 0.5 }}
+        className="absolute bottom-10 left-1/2 -translate-x-1/2"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.6, delay: 1.4 }}
       >
-        <div className="w-px h-12 bg-gradient-to-b from-white/50 to-transparent" />
+        <motion.div 
+          className="w-px h-16 bg-gradient-to-b from-white/60 to-transparent"
+          animate={{ y: [0, 8, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        />
       </motion.div>
     </section>
   );
