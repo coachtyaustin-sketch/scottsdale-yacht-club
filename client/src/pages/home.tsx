@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
-import heroImage from "@assets/generated_images/desert_meets_calm_water.png";
-import atmosphereImage from "@assets/generated_images/vintage_sailboat_on_calm_water.png";
-import objectsImage from "@assets/generated_images/minimal_leather_goods_still_life.png";
+import logoSimple from "@assets/1000011255_1768245810036.png";
+import heroIllustration from "@assets/1000011251_1768245810034.png";
+import waterskiLady from "@assets/1000011259_1768245810017.png";
+import sunsetScene from "@assets/1000011245_1768245687622.png";
+import logoMark from "@assets/1000011257_1768245810035.png";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background overflow-x-hidden">
       <Header />
       <Opening />
       <Atmosphere />
@@ -20,14 +22,28 @@ export default function Home() {
 
 function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference">
-      <nav className="px-8 py-6 md:px-12 lg:px-16">
-        <p 
-          className="font-display text-lg tracking-wide text-white"
-          data-testid="nav-logo"
+    <header className="absolute top-0 left-0 right-0 z-50">
+      <nav className="px-6 py-5 md:px-10 lg:px-14 flex justify-between items-center">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
         >
-          Scottsdale Yacht Club
-        </p>
+          <p 
+            className="font-display text-navy text-lg tracking-wide italic"
+            data-testid="nav-logo"
+          >
+            SYC
+          </p>
+        </motion.div>
+        <motion.p 
+          className="font-sans text-xs tracking-widest text-navy/60 uppercase"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          Est. 1977
+        </motion.p>
       </nav>
     </header>
   );
@@ -35,83 +51,69 @@ function Header() {
 
 function Opening() {
   return (
-    <section className="relative h-screen w-full overflow-hidden grain" data-testid="section-opening">
+    <section className="min-h-screen w-full flex flex-col items-center justify-center px-6 py-24 grain" data-testid="section-opening">
       <motion.div 
-        className="absolute inset-0"
-        initial={{ scale: 1.1, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.8, ease: "easeOut" }}
+        className="max-w-md md:max-w-lg mx-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1, ease: "easeOut" }}
       >
         <img
-          src={heroImage}
-          alt="Desert meeting water at golden hour"
-          className="h-full w-full object-cover"
+          src={logoSimple}
+          alt="Scottsdale Yacht Club Est. 1977"
+          className="w-full h-auto"
+          data-testid="img-logo"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/30" />
       </motion.div>
       
-      <div className="absolute inset-0 flex items-end pb-24 md:pb-32">
-        <div className="px-8 md:px-12 lg:px-16">
-          <motion.p
-            className="font-display text-2xl md:text-3xl lg:text-4xl text-white/90 font-light italic max-w-xl leading-relaxed"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8, ease: "easeOut" }}
-            data-testid="text-opening-statement"
-          >
-            Where the desert ends and the water begins.
-          </motion.p>
-        </div>
-      </div>
+      <motion.p
+        className="mt-12 font-sans text-sm tracking-widest text-navy/50 uppercase text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 0.6 }}
+        data-testid="text-tagline"
+      >
+        Desert Surf & Sunsets
+      </motion.p>
     </section>
   );
 }
 
 function Atmosphere() {
   return (
-    <section className="relative grain" data-testid="section-atmosphere">
-      <div className="h-[70vh] md:h-[80vh] w-full overflow-hidden">
-        <motion.img
-          src={atmosphereImage}
-          alt="Vintage sailboat on calm turquoise water"
-          className="h-full w-full object-cover"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1.2 }}
+    <section className="relative py-16 md:py-24 grain" data-testid="section-atmosphere">
+      <div className="max-w-4xl mx-auto px-6 md:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9 }}
           viewport={{ once: true }}
-        />
+        >
+          <img
+            src={heroIllustration}
+            alt="Desert surf scene with surfer and mountains"
+            className="w-full h-auto"
+            data-testid="img-atmosphere"
+          />
+        </motion.div>
       </div>
-      
-      <div className="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-t from-background to-transparent" />
-      
-      <motion.div 
-        className="absolute bottom-12 right-8 md:right-12 lg:right-16"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.3 }}
-        viewport={{ once: true }}
-      >
-        <p className="font-sans text-sm tracking-widest text-foreground/60 uppercase" data-testid="text-atmosphere">
-          Somewhere between sun and time
-        </p>
-      </motion.div>
     </section>
   );
 }
 
 function WhatThisIs() {
   return (
-    <section className="py-32 md:py-48 px-8 md:px-12 lg:px-16 grain" data-testid="section-what">
-      <div className="max-w-2xl mx-auto">
+    <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain" data-testid="section-what">
+      <div className="max-w-xl mx-auto text-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.7 }}
           viewport={{ once: true }}
         >
-          <p className="font-display text-2xl md:text-3xl lg:text-4xl text-foreground font-light leading-relaxed text-balance" data-testid="text-what-statement">
-            A desert born yacht club. For people with good lives who want more range. 
-            Movement without making life into a project.
+          <p className="font-display text-xl md:text-2xl text-navy leading-relaxed text-balance" data-testid="text-what-statement">
+            A place for people with good lives who want more range. 
+            Movement and cocktails. Sun and water. No projects.
           </p>
         </motion.div>
       </div>
@@ -121,66 +123,85 @@ function WhatThisIs() {
 
 function Objects() {
   return (
-    <section className="py-24 md:py-32 grain" data-testid="section-objects">
-      <motion.div 
-        className="px-8 md:px-12 lg:px-16 mb-12"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <p className="font-sans text-xs tracking-widest text-muted-foreground uppercase">
-          Objects
-        </p>
-      </motion.div>
-      
-      <motion.div 
-        className="px-8 md:px-12 lg:px-16 max-w-4xl"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: true }}
-      >
-        <div className="aspect-[4/3] overflow-hidden">
+    <section className="py-16 md:py-24 grain" data-testid="section-objects">
+      <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center max-w-5xl mx-auto px-6 md:px-10">
+        <motion.div
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="order-2 md:order-1"
+        >
+          <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-4">
+            Objects
+          </p>
+          <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-6" data-testid="text-objects-description">
+            Things that last. Things that get better.
+          </p>
+          <p className="font-sans text-sm text-navy/60" data-testid="text-objects-detail">
+            Hats, bags, and other artifacts arrive quietly.
+          </p>
+        </motion.div>
+        
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+          className="order-1 md:order-2"
+        >
           <img
-            src={objectsImage}
-            alt="Minimal leather goods"
-            className="h-full w-full object-cover grayscale-[20%] hover:grayscale-0 transition-all duration-700"
+            src={waterskiLady}
+            alt="Vintage water ski illustration"
+            className="w-full max-w-sm mx-auto h-auto"
             data-testid="img-objects"
           />
-        </div>
-        <p className="mt-6 font-sans text-sm text-muted-foreground" data-testid="text-objects-caption">
-          Things that get better with time.
-        </p>
-      </motion.div>
+        </motion.div>
+      </div>
     </section>
   );
 }
 
 function Access() {
   return (
-    <section className="py-32 md:py-48 px-8 md:px-12 lg:px-16 grain" data-testid="section-access">
-      <div className="max-w-xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <p className="font-sans text-xs tracking-widest text-muted-foreground uppercase mb-8">
-            Access
-          </p>
-          <p className="font-display text-xl md:text-2xl text-foreground font-light leading-relaxed mb-8" data-testid="text-access-statement">
-            Membership is quiet. By introduction or inquiry.
-          </p>
-          <a 
-            href="mailto:hello@scottsdaleyachtclub.com" 
-            className="inline-block font-sans text-sm text-muted-foreground hover:text-foreground transition-colors duration-300 border-b border-muted-foreground/30 hover:border-foreground/50 pb-1"
-            data-testid="link-contact"
+    <section className="py-24 md:py-32 grain" data-testid="section-access">
+      <div className="max-w-5xl mx-auto px-6 md:px-10">
+        <div className="grid md:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
           >
-            hello@scottsdaleyachtclub.com
-          </a>
-        </motion.div>
+            <img
+              src={logoMark}
+              alt="Scottsdale Yacht Club logo"
+              className="w-full max-w-xs mx-auto md:mx-0 h-auto opacity-90"
+              data-testid="img-access-logo"
+            />
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
+              Access
+            </p>
+            <p className="font-display text-lg md:text-xl text-navy leading-relaxed mb-8" data-testid="text-access-statement">
+              Membership is quiet. Introduction or inquiry.
+            </p>
+            <a 
+              href="mailto:hello@scottsdaleyachtclub.com" 
+              className="inline-block font-sans text-sm text-navy/70 hover:text-navy transition-colors duration-300 border-b border-navy/20 hover:border-navy/50 pb-0.5"
+              data-testid="link-contact"
+            >
+              hello@scottsdaleyachtclub.com
+            </a>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -188,17 +209,17 @@ function Access() {
 
 function Continuity() {
   return (
-    <section className="py-24 md:py-32 px-8 md:px-12 lg:px-16 border-t border-border grain" data-testid="section-continuity">
-      <div className="max-w-xl">
+    <section className="py-20 md:py-28 px-6 md:px-10 lg:px-14 border-t border-navy/10 grain" data-testid="section-continuity">
+      <div className="max-w-xl mx-auto text-center">
         <motion.p
-          className="font-display text-lg md:text-xl text-muted-foreground font-light italic"
+          className="font-display text-base md:text-lg text-navy/60 italic"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.9 }}
           viewport={{ once: true }}
           data-testid="text-continuity"
         >
-          Objects, experiences, and moments arrive when they arrive.
+          Objects and experiences arrive when they arrive.
         </motion.p>
       </div>
     </section>
@@ -207,19 +228,27 @@ function Continuity() {
 
 function Footer() {
   return (
-    <footer className="py-16 md:py-24 px-8 md:px-12 lg:px-16 grain" data-testid="section-footer">
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8">
-        <div>
-          <p className="font-display text-lg tracking-wide text-foreground" data-testid="footer-logo">
-            Scottsdale Yacht Club
-          </p>
-          <p className="font-sans text-xs text-muted-foreground mt-2">
-            Est. Arizona
-          </p>
+    <footer className="py-12 md:py-16 px-6 md:px-10 lg:px-14 grain" data-testid="section-footer">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="flex items-center gap-3">
+            <p className="font-display text-navy italic" data-testid="footer-logo">
+              Scottsdale Yacht Club
+            </p>
+            <span className="text-navy/30">·</span>
+            <p className="font-sans text-xs text-navy/40">
+              Arizona
+            </p>
+          </div>
+          <div className="flex items-center gap-6">
+            <p className="font-sans text-xs text-navy/40 tracking-wide">
+              Desert Surf & Sunsets
+            </p>
+            <p className="font-sans text-xs text-navy/30" data-testid="footer-year">
+              Since '77
+            </p>
+          </div>
         </div>
-        <p className="font-sans text-xs text-muted-foreground/60" data-testid="footer-copyright">
-          {new Date().getFullYear()}
-        </p>
       </div>
     </footer>
   );
