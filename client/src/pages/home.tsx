@@ -99,14 +99,6 @@ function HeroSection() {
             transition={{ duration: 1.2, ease: "easeOut" }}
             data-testid="img-hero-logo"
           />
-          <motion.p
-            className="mt-6 font-display text-xl md:text-2xl text-white/90 italic tracking-wide drop-shadow-md"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            Escapism is a serious business.
-          </motion.p>
         </motion.div>
       </div>
     </section>
