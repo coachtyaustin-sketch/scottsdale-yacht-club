@@ -9,7 +9,8 @@ import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
-import heroBackground from "@assets/generated_images/cinematic_desert_lake_golden_hour.png";
+import seaplane from "@assets/generated_images/vintage_seaplane_desert_lake.png";
+import dinnerParty from "@assets/generated_images/elegant_outdoor_dinner_party_desert.png";
 
 export default function Home() {
   return (
@@ -20,10 +21,10 @@ export default function Home() {
       <FullBleedImage src={speedboat} alt="Luxury speedboat at golden hour" />
       <LifestyleGrid />
       <ParallaxQuote />
-      <FullBleedImage src={aerialLake} alt="Aerial view of desert lake" overlay />
+      <FullBleedImage src={dinnerParty} alt="Desert dinner party under the stars" overlay />
       <WhatThisIs />
       <ObjectsSection />
-      <FullBleedImage src={poolside} alt="Desert resort poolside" />
+      <FullBleedImage src={seaplane} alt="Vintage seaplane adventure" />
       <Access />
       <Continuity />
       <Footer />
@@ -66,71 +67,55 @@ function HeroSection() {
     target: ref,
     offset: ["start start", "end start"]
   });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-  const boxY = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const logoY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden" data-testid="section-hero">
       <motion.div 
         className="absolute inset-0"
-        style={{ y, scale }}
+        style={{ y }}
       >
         <img
           src={heroBackground}
           alt="Desert lake at golden hour"
           className="h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-black/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       </motion.div>
       
-      <div className="absolute inset-0 flex items-center justify-center px-6">
+      <div className="absolute inset-0 flex items-end justify-center pb-24 md:pb-32 px-6 pointer-events-none">
         <motion.div 
-          className="bg-white/95 backdrop-blur-sm px-12 py-14 md:px-20 md:py-20 lg:px-28 lg:py-24 shadow-2xl"
-          style={{ y: boxY }}
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          className="text-center w-full"
+          style={{ y: logoY, opacity }}
         >
           <motion.img
             src={logoSimple}
             alt="Scottsdale Yacht Club"
-            className="w-56 md:w-72 lg:w-80 h-auto mx-auto"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto invert brightness-0 drop-shadow-lg opacity-90"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
             data-testid="img-hero-logo"
           />
           <motion.p
-            className="mt-6 font-sans text-xs tracking-[0.25em] text-navy/50 uppercase text-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+            className="mt-6 font-display text-xl md:text-2xl text-white/90 italic tracking-wide drop-shadow-md"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Desert Surf & Sunsets
+            Escapism is a serious business.
           </motion.p>
         </motion.div>
       </div>
-
-      <motion.div 
-        className="absolute bottom-10 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.4 }}
-      >
-        <motion.div 
-          className="w-px h-16 bg-gradient-to-b from-white/60 to-transparent"
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-      </motion.div>
     </section>
   );
 }
 
 function FeelingSplit() {
   return (
-    <section className="py-28 md:py-40 px-6 md:px-10 lg:px-14 grain" data-testid="section-feeling">
+    <section className="py-24 md:py-36 px-6 md:px-10 lg:px-14 grain" data-testid="section-feeling">
       <div className="max-w-4xl mx-auto">
         <motion.div
           className="text-center"
@@ -140,10 +125,10 @@ function FeelingSplit() {
           viewport={{ once: true }}
         >
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-navy leading-tight" data-testid="text-feeling-main">
-            You built a good life.
+            Grow older, but not up.
           </h2>
-          <p className="font-display text-4xl md:text-5xl lg:text-6xl text-navy/50 italic mt-2" data-testid="text-feeling-sub">
-            Now live one.
+          <p className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/50 italic mt-4" data-testid="text-feeling-sub">
+            The stories are better out here.
           </p>
         </motion.div>
       </div>
@@ -226,18 +211,18 @@ function ParallaxQuote() {
   return (
     <section ref={ref} className="py-32 md:py-48 px-6 overflow-hidden grain" data-testid="section-quote">
       <motion.div 
-        className="max-w-3xl mx-auto text-center"
+        className="max-w-4xl mx-auto text-center"
         style={{ y }}
       >
         <motion.p
-          className="font-display text-2xl md:text-3xl lg:text-4xl text-navy/80 italic leading-relaxed"
+          className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/80 italic leading-relaxed"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 1 }}
           viewport={{ once: true }}
           data-testid="text-quote"
         >
-          "Laugh harder. Love bigger. Leave the table once in a while."
+          "If we couldn't laugh, we would all go insane."
         </motion.p>
       </motion.div>
     </section>
@@ -272,10 +257,12 @@ function WhatThisIs() {
               What This Is
             </p>
             <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-what-statement">
-              A place for people who earned their seat at the table—and now want to leave it once in a while.
+              Somewhere between a country club and a dive bar. 
+              The good life without the stiff collar.
             </p>
             <p className="font-sans text-sm text-navy/50 leading-relaxed" data-testid="text-what-detail">
-              Movement and cocktails. Sun and water. Experiences over acquisitions. No projects. No pressure.
+              Adventures. Tall tales. Cold drinks. Good friends. 
+              We take our leisure seriously.
             </p>
           </motion.div>
         </div>
