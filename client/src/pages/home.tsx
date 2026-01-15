@@ -122,6 +122,11 @@ function FeelingSplit() {
           <p className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/50 italic mt-4" data-testid="text-feeling-sub">
             Adventures. Tall tales. No more boring routines.
           </p>
+          <div className="mt-12 max-w-2xl mx-auto">
+            <p className="font-sans text-sm md:text-base text-navy/60 leading-relaxed" data-testid="text-feeling-detail">
+              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little wider than yesterday. Less autopilot, more daylight, and the quiet confidence that there’s still plenty left to explore.
+            </p>
+          </div>
         </motion.div>
       </div>
     </section>
@@ -252,8 +257,9 @@ function WhatThisIs() {
               Somewhere between a country club and a dive bar. 
               The good life without the stiff collar.
             </p>
-            <p className="font-sans text-sm md:text-base text-navy/60 leading-relaxed" data-testid="text-what-detail">
-              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little wider than yesterday. Less autopilot, more daylight, and the quiet confidence that there’s still plenty left to explore.
+            <p className="font-sans text-sm text-navy/50 leading-relaxed" data-testid="text-what-detail">
+              Adventures. Tall tales. Cold drinks. Good friends. 
+              We take our leisure seriously.
             </p>
           </motion.div>
         </div>
