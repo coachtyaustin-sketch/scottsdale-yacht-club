@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import logoSimple from "@assets/1000011255_1768245810036.png";
+import logoSimple from "@assets/SYC_Logo_PNG_1768511743308.png";
 import heroIllustration from "@assets/1000011251_1768245810034.png";
 import waterskiLady from "@assets/1000011259_1768245810017.png";
 import sunsetScene from "@assets/1000011245_1768245810015.png";
@@ -93,7 +93,7 @@ function HeroSection() {
           <motion.img
             src={logoSimple}
             alt="Scottsdale Yacht Club"
-            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto invert brightness-0 drop-shadow-lg opacity-90"
+            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto drop-shadow-lg opacity-90"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
