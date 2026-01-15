@@ -117,10 +117,10 @@ function FeelingSplit() {
           viewport={{ once: true }}
         >
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-navy leading-tight" data-testid="text-feeling-main">
-            Grow older, but not up.
+            Let life surprise you again.
           </h2>
           <p className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/50 italic mt-4" data-testid="text-feeling-sub">
-            The stories are better out here.
+            Adventures. Tall tales. No more boring routines.
           </p>
         </motion.div>
       </div>
