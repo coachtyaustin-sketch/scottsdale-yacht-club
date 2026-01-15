@@ -20,6 +20,7 @@ export default function Home() {
       <HeroSection />
       <FeelingSplit />
       <LifestyleGrid />
+      <TheCode />
       <ParallaxQuote />
       <FullBleedImage src={dinnerParty} alt="Desert dinner party under the stars" overlay />
       <WhatThisIs />
@@ -191,6 +192,38 @@ function LifestyleGrid() {
               </p>
             </div>
           </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TheCode() {
+  const items = [
+    { title: "On Purpose", text: "It’s not found in a seminar. It’s found at the end of a dock, in a conversation that goes all night, or halfway up a mountain you didn't think you could climb." },
+    { title: "On Happiness", text: "Less to prove. More to share. The sun on your face and nowhere to be for at least an hour." },
+    { title: "On Living", text: "Turn off the autopilot. Take the long way home. Say yes to the things that scare you just a little bit." },
+    { title: "On Success", text: "Measured in stories, not spreadsheets. Being rich in time is the only wealth that matters now." }
+  ];
+
+  return (
+    <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain border-t border-navy/5" data-testid="section-code">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8">
+          {items.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: i * 0.1 }}
+              viewport={{ once: true }}
+            >
+              <p className="font-display text-lg text-navy mb-4 italic">{item.title}</p>
+              <p className="font-sans text-sm text-navy/60 leading-relaxed">
+                {item.text}
+              </p>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
