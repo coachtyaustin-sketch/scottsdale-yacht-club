@@ -179,10 +179,10 @@ function LifestyleGrid() {
           >
             <div className="text-center md:text-left">
               <p className="font-display text-xl md:text-2xl text-navy leading-relaxed" data-testid="text-lifestyle">
-                More stories. More sun. More of whatever makes you feel alive.
+                New Friends, New Job, New Destinations... whatever makes you feel alive.
               </p>
-              <p className="font-sans text-sm text-navy/50 mt-4">
-                Stop saving the good wine.
+              <p className="font-sans text-sm text-navy/50 mt-4 font-bold">
+                -Stop saving the good wine
               </p>
             </div>
           </motion.div>
