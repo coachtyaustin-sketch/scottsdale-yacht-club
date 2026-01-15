@@ -9,7 +9,7 @@ import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
-import seaplane from "@assets/generated_images/vintage_seaplane_desert_lake.png";
+import heroBackground from "@assets/generated_images/vintage_seaplane_at_desert_lake_dock.png";
 import dinnerParty from "@assets/generated_images/elegant_outdoor_dinner_party_desert.png";
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
       <FullBleedImage src={dinnerParty} alt="Desert dinner party under the stars" overlay />
       <WhatThisIs />
       <ObjectsSection />
-      <FullBleedImage src={seaplane} alt="Vintage seaplane adventure" />
+      <FullBleedImage src={heroBackground} alt="Vintage seaplane adventure" />
       <Access />
       <Continuity />
       <Footer />
