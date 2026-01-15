@@ -11,6 +11,7 @@ import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
 import heroBackground from "@assets/generated_images/vintage_seaplane_at_desert_lake_dock.png";
 import dinnerParty from "@assets/generated_images/elegant_outdoor_dinner_party_desert.png";
+import friendsFun from "@assets/generated_images/friends_laughing_at_desert_sunset_party.png";
 
 export default function Home() {
   return (
@@ -18,7 +19,6 @@ export default function Home() {
       <Header />
       <HeroSection />
       <FeelingSplit />
-      <FullBleedImage src={speedboat} alt="Luxury speedboat at golden hour" />
       <LifestyleGrid />
       <ParallaxQuote />
       <FullBleedImage src={dinnerParty} alt="Desert dinner party under the stars" overlay />
@@ -164,8 +164,8 @@ function LifestyleGrid() {
             viewport={{ once: true }}
           >
             <img
-              src={cocktailHands}
-              alt="Sunset cocktail moment"
+              src={friendsFun}
+              alt="Friends laughing at desert sunset party"
               className="h-full w-full object-cover hover:scale-105 transition-transform duration-700"
             />
           </motion.div>
