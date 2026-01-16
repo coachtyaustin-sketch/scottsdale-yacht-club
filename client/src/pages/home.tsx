@@ -24,8 +24,8 @@ export default function Home() {
       <FeelingSplit />
       <LifestyleGrid />
       <TheCode />
-      <ParallaxQuote />
       <GetStarted />
+      <ParallaxQuote />
       <WhatThisIs />
       <ObjectsSection />
       <FullBleedImage src={heroBackground} alt="Vintage seaplane adventure" />
