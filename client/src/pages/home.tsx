@@ -25,7 +25,7 @@ export default function Home() {
       <LifestyleGrid />
       <TheCode />
       <ParallaxQuote />
-      <FullBleedImage src={dinnerParty} alt="Desert dinner party under the stars" overlay />
+      <GetStarted />
       <WhatThisIs />
       <ObjectsSection />
       <FullBleedImage src={heroBackground} alt="Vintage seaplane adventure" />
@@ -280,6 +280,53 @@ function ParallaxQuote() {
           "If we couldn't laugh, we would all go insane."
         </motion.p>
       </motion.div>
+    </section>
+  );
+}
+
+import essentialsFlatlay from "@assets/generated_images/yacht_club_essentials_flatlay.png";
+
+function GetStarted() {
+  return (
+    <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain bg-navy/5" data-testid="section-get-started">
+      <div className="max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="order-2 md:order-1"
+          >
+            <img
+              src={essentialsFlatlay}
+              alt="Yacht Club Essentials Collection"
+              className="w-full h-auto shadow-xl rounded-sm"
+            />
+          </motion.div>
+          
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="order-1 md:order-2"
+          >
+            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
+              The Essentials
+            </p>
+            <h3 className="font-display text-3xl md:text-4xl text-navy leading-tight mb-6">
+              You don't need a yacht to join the club.
+            </h3>
+            <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
+              You just need the right state of mind—and maybe a few provisions. Start your journey with the pieces designed to take you from sunrise coffee to sunset cocktails.
+            </p>
+            <button className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300">
+              Shop the Collection
+            </button>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
