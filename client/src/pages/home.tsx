@@ -9,7 +9,7 @@ import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
-import heroBackground from "@assets/generated_images/vintage_seaplane_with_syc77_tail_number.png";
+import heroBackground from "@assets/generated_images/vintage_seaplane_with_syc77_tail_number_(v2).png";
 import dinnerParty from "@assets/generated_images/elegant_dinner_party_with_branded_attire.png";
 import friendsFun from "@assets/generated_images/friends_at_sunset_party_with_branded_clothing.png";
 import convertibleSunset from "@assets/generated_images/convertible_drive_with_branded_cap.png";
