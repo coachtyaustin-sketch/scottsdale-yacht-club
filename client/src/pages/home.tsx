@@ -284,7 +284,7 @@ function ParallaxQuote() {
   );
 }
 
-import essentialsFlatlay from "@assets/generated_images/vintage_membership_card_and_key.png";
+import essentialsFlatlay from "@assets/generated_images/adventure_artifacts_flatlay_with_map_and_polaroids.png";
 
 function GetStarted() {
   return (
@@ -316,13 +316,13 @@ function GetStarted() {
               The Membership
             </p>
             <h3 className="font-display text-3xl md:text-4xl text-navy leading-tight mb-6">
-              A different kind of country club.
+              Your ticket to the unexpected.
             </h3>
             <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
-              Access to exclusive events, curated experiences, and a community of people who know that the best days are the ones you can't plan.
+              It’s a pact to say yes. To midnight drives, sunrise hikes, and stories you'll tell for the rest of your life. We provide the spark, you bring the fire.
             </p>
             <button className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300">
-              Request Invitation
+              Apply for Membership
             </button>
           </motion.div>
         </div>
