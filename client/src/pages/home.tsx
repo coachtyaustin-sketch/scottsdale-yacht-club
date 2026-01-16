@@ -107,6 +107,15 @@ function HeroSection() {
             transition={{ duration: 1.2, ease: "easeOut" }}
             data-testid="img-hero-logo"
           />
+          <motion.p
+            className="font-sans text-white/90 text-sm md:text-base tracking-[0.2em] uppercase mt-6 drop-shadow-md"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.5 }}
+            data-testid="text-hero-tagline"
+          >
+            Exclusive club for those who want to feel more alive
+          </motion.p>
         </motion.div>
       </div>
     </section>
