@@ -423,21 +423,12 @@ function Continuity() {
     <section className="py-20 md:py-28 px-6 md:px-10 lg:px-14 border-t border-navy/10 grain" data-testid="section-continuity">
       <div className="max-w-xl mx-auto text-center">
         <motion.p
-          className="font-display text-lg md:text-xl text-navy/60 italic"
+          className="font-display text-2xl md:text-3xl text-navy/80 italic leading-relaxed"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.9 }}
           viewport={{ once: true }}
           data-testid="text-continuity"
-        >
-          Experiences and objects arrive when they arrive.
-        </motion.p>
-        <motion.p
-          className="font-sans text-sm text-navy/40 mt-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          viewport={{ once: true }}
         >
           No schedule. No pressure. Just more life.
         </motion.p>
