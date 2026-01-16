@@ -456,7 +456,7 @@ function Contribution() {
             Contribution changes how you feel and see the world. 
           </p>
           <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mt-2">
-            Offering them a greater, brighter, more hopeful perspective.
+            Helping create opportunities to live bigger, better, and bolder.
           </p>
         </motion.div>
 
