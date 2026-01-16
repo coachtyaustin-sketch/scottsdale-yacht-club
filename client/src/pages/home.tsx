@@ -88,7 +88,7 @@ function HeroSection() {
         <img
           src={heroBackground}
           alt="Desert lake at golden hour"
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-[center_75%]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       </motion.div>
