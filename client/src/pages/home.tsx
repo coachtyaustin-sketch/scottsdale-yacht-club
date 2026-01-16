@@ -131,7 +131,7 @@ function FeelingSplit() {
             viewport={{ once: true }}
           >
             <p className="font-display text-2xl md:text-3xl text-navy leading-relaxed">
-              Somewhere between a country club and a dive bar. The good life without the stiff collar.
+              Somewhere between a country club and a dive bar. An adventure that proves you really can have it all.
             </p>
           </motion.div>
           
