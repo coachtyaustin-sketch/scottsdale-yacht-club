@@ -284,7 +284,7 @@ function ParallaxQuote() {
   );
 }
 
-import essentialsFlatlay from "@assets/generated_images/yacht_club_essentials_flatlay.png";
+import essentialsFlatlay from "@assets/generated_images/vintage_membership_card_and_key.png";
 
 function GetStarted() {
   return (
@@ -300,7 +300,7 @@ function GetStarted() {
           >
             <img
               src={essentialsFlatlay}
-              alt="Yacht Club Essentials Collection"
+              alt="Yacht Club Membership Key"
               className="w-full h-auto shadow-xl rounded-sm"
             />
           </motion.div>
@@ -313,16 +313,16 @@ function GetStarted() {
             className="order-1 md:order-2"
           >
             <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
-              The Essentials
+              The Membership
             </p>
             <h3 className="font-display text-3xl md:text-4xl text-navy leading-tight mb-6">
-              You don't need a yacht to join the club.
+              A different kind of country club.
             </h3>
             <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
-              You just need the right state of mind—and maybe a few provisions. Start your journey with the pieces designed to take you from sunrise coffee to sunset cocktails.
+              Access to exclusive events, curated experiences, and a community of people who know that the best days are the ones you can't plan.
             </p>
             <button className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300">
-              Shop the Collection
+              Request Invitation
             </button>
           </motion.div>
         </div>
