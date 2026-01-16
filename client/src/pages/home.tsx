@@ -143,7 +143,7 @@ function FeelingSplit() {
             viewport={{ once: true }}
           >
             <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
-              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little wider than yesterday.
+              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little more alive than yesterday.
             </p>
             <p className="font-sans text-lg text-navy/70 leading-relaxed">
               Less autopilot, more daylight, and the quiet confidence that there’s still plenty left to explore.
