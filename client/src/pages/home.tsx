@@ -331,6 +331,43 @@ function GetStarted() {
   );
 }
 
+function InspireGrid() {
+  const panels = [
+    {
+      img: convertibleSunset,
+      title: "Break Away",
+      subtitle: "Why wait for 'someday'?"
+    },
+    {
+      img: poolsideCheers,
+      title: "Come Together",
+      subtitle: "Good company makes the journey."
+    },
+    {
+      img: desertFirepit,
+      title: "Stay Awhile",
+      subtitle: "This is what you've been working for."
+    }
+  ];
+
+  return (
+    <section className="py-2 grain">
+      <div className="grid md:grid-cols-3 h-[60vh] md:h-[80vh]">
+        {panels.map((panel, i) => (
+          <div key={i} className="relative h-full w-full group overflow-hidden border-r border-white/10 last:border-r-0">
+             <img src={panel.img} alt={panel.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"/>
+             <div className="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors duration-500" />
+             <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
+                <h3 className="font-display text-3xl text-white drop-shadow-md opacity-90 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-500">{panel.title}</h3>
+                <p className="font-sans text-sm tracking-widest text-white/80 uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 delay-100">{panel.subtitle}</p>
+             </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function WhatThisIs() {
   return (
     <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain" data-testid="section-what">
