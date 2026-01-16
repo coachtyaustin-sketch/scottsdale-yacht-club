@@ -239,8 +239,8 @@ function TheCode() {
               transition={{ duration: 0.7, delay: i * 0.1 }}
               viewport={{ once: true }}
             >
-              <p className="font-display text-lg text-navy mb-4 italic">{item.title}</p>
-              <p className="font-sans text-sm text-navy/60 leading-relaxed">
+              <p className="font-display text-2xl text-navy mb-4 italic">{item.title}</p>
+              <p className="font-sans text-base md:text-lg text-navy/70 leading-relaxed">
                 {item.text}
               </p>
             </motion.div>
