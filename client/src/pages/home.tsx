@@ -109,26 +109,47 @@ function HeroSection() {
 function FeelingSplit() {
   return (
     <section className="py-24 md:py-36 px-6 md:px-10 lg:px-14 grain" data-testid="section-feeling">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <motion.div
-          className="text-center"
+          className="mb-20 text-center"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9 }}
           viewport={{ once: true }}
         >
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-navy leading-tight" data-testid="text-feeling-main">
+          <h2 className="font-display text-4xl md:text-6xl lg:text-7xl text-navy leading-[0.9] tracking-tight" data-testid="text-feeling-main">
             Let life surprise you again.
           </h2>
-          <p className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/50 italic mt-4" data-testid="text-feeling-sub">
-            Adventures. Tall tales. No more boring routines.
-          </p>
-          <div className="mt-12 max-w-2xl mx-auto">
-            <p className="font-sans text-sm md:text-base text-navy/60 leading-relaxed" data-testid="text-feeling-detail">
-              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little wider than yesterday. Less autopilot, more daylight, and the quiet confidence that there’s still plenty left to explore.
-            </p>
-          </div>
         </motion.div>
+        
+        <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
+          <motion.div 
+            className="md:col-span-5"
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+          >
+            <p className="font-display text-2xl md:text-3xl text-navy leading-relaxed">
+              Somewhere between a country club and a dive bar. The good life without the stiff collar.
+            </p>
+          </motion.div>
+          
+          <motion.div 
+            className="md:col-span-7"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            viewport={{ once: true }}
+          >
+            <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
+              We help you break the routine without breaking your life. More movement, better stories, and days that feel a little wider than yesterday.
+            </p>
+            <p className="font-sans text-lg text-navy/70 leading-relaxed">
+              Less autopilot, more daylight, and the quiet confidence that there’s still plenty left to explore.
+            </p>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -287,12 +308,10 @@ function WhatThisIs() {
               What This Is
             </p>
             <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-what-statement">
-              Somewhere between a country club and a dive bar. 
-              The good life without the stiff collar.
+              Adventures. Tall tales. Cold drinks. Good friends.
             </p>
             <p className="font-sans text-sm text-navy/50 leading-relaxed" data-testid="text-what-detail">
-              Adventures. Tall tales. Cold drinks. Good friends. 
-              We take our leisure seriously.
+              We take our leisure seriously. Whether it's a sunrise ski session or a sunset cocktail, we believe time wasted enjoying yourself is not wasted time.
             </p>
           </motion.div>
         </div>
