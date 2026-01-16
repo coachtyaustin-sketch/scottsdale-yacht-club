@@ -203,7 +203,7 @@ function TheCode() {
     { title: "On Purpose", text: "It’s not found in a seminar. It’s found at the end of a dock, in a conversation that goes all night, or halfway up a mountain you didn't think you could climb." },
     { title: "On Happiness", text: "Less to prove. More to share. The sun on your face and nowhere to be for at least an hour." },
     { title: "On Living", text: "Turn off the autopilot. Take the long way home. Say yes to the things that scare you just a little bit." },
-    { title: "On Success", text: "Measured in stories, not spreadsheets. Being rich in time is the only wealth that matters now." }
+    { title: "On Wealth", text: "Money matters, but it's just the ticket to the show. True wealth is measured in stories. Being rich in time is the ultimate luxury." }
   ];
 
   return (
