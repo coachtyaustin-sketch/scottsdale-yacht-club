@@ -9,12 +9,9 @@ import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
 import cocktailHands from "@assets/generated_images/hands_holding_sunset_cocktail.png";
-import heroBackground from "@assets/hero_seaplane_final.png";
-import dinnerParty from "@assets/generated_images/elegant_dinner_party_with_branded_attire.png";
-import friendsFun from "@assets/generated_images/friends_at_sunset_party_with_branded_clothing.png";
-import convertibleSunset from "@assets/generated_images/convertible_drive_with_branded_cap.png";
-import poolsideCheers from "@assets/generated_images/poolside_toast_with_branded_resort_wear.png";
-import desertFirepit from "@assets/generated_images/firepit_gathering_with_branded_clothing.png";
+import heroBackground from "@assets/generated_images/vintage_seaplane_at_desert_lake_dock.png";
+import dinnerParty from "@assets/generated_images/elegant_outdoor_dinner_party_desert.png";
+import friendsFun from "@assets/generated_images/friends_laughing_at_desert_sunset_party.png";
 import bigBrothers from "@assets/stock_images/big_brothers_big_sis_4c54bf07.jpg";
 import feedingAmerica from "@assets/stock_images/feeding_america_logo_e8e36372.jpg";
 import bestFriends from "@assets/stock_images/best_friends_animal__63f19bd0.jpg";
@@ -88,7 +85,7 @@ function HeroSection() {
         <img
           src={heroBackground}
           alt="Desert lake at golden hour"
-          className="h-full w-full object-cover object-[center_75%]"
+          className="h-full w-full object-cover object-center"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       </motion.div>
@@ -107,15 +104,6 @@ function HeroSection() {
             transition={{ duration: 1.2, ease: "easeOut" }}
             data-testid="img-hero-logo"
           />
-          <motion.p
-            className="font-sans text-white/90 text-sm md:text-base tracking-[0.2em] uppercase mt-6 drop-shadow-md"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            data-testid="text-hero-tagline"
-          >
-            Exclusive club for those who want to feel more alive
-          </motion.p>
         </motion.div>
       </div>
     </section>
