@@ -324,6 +324,9 @@ function GetStarted() {
             <button className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300">
               Apply for Membership
             </button>
+            <p className="mt-6 font-display text-lg text-navy/80 italic">
+              Start Your Adventure and Awaken Possibility
+            </p>
           </motion.div>
         </div>
       </div>
