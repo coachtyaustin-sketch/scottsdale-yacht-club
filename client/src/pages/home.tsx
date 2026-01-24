@@ -210,7 +210,7 @@ function LifestyleGrid() {
           >
             <div className="text-center md:text-left">
               <p className="font-display text-xl md:text-2xl text-navy leading-relaxed" data-testid="text-lifestyle">
-                Better outcomes, better goals. New friends, new job, new destinations...
+                Better relationships, more laughter, purpose, new destinations...
               </p>
               <p className="font-display text-xl md:text-2xl text-navy mt-4 font-bold leading-relaxed">
                 -Stop saving the good wine
