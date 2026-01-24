@@ -277,7 +277,7 @@ function ParallaxQuote() {
           viewport={{ once: true }}
           data-testid="text-quote"
         >
-          "If we couldn't laugh, we would all go insane."
+          "Everyone wins everyday... most people just don't notice."
         </motion.p>
       </motion.div>
     </section>
