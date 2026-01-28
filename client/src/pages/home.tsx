@@ -399,10 +399,11 @@ function WhatThisIs() {
               What This Is
             </p>
             <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-what-statement">
-              Adventures. Tall tales. Cold drinks. Good friends.
+              What if your next best day is on a random Tuesday?
             </p>
             <p className="font-sans text-sm text-navy/50 leading-relaxed" data-testid="text-what-detail">
-              We take our leisure seriously. Whether it's a sunrise ski session or a sunset cocktail, we believe time wasted enjoying yourself is not wasted time.
+              When you join SYC, you don’t just get access—you get excuses. A reason to step outside, say yes, and end the night with sand on your shoes and a story worth repeating.
+              <span className="block mt-3">Imagine sunrise on the water, a last-minute road trip, or a dockside toast that turns strangers into friends. You’ll feel the warm-breeze version of yourself show up again.</span>
             </p>
           </motion.div>
         </div>
