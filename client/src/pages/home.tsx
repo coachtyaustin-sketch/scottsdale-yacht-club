@@ -5,6 +5,8 @@ import heroIllustration from "@assets/1000011251_1768245810034.png";
 import waterskiLady from "@assets/1000011259_1768245810017.png";
 import sunsetScene from "@assets/1000011245_1768245810015.png";
 import logoMark from "@assets/1000011257_1768245810035.png";
+import sunBleachedMarina from "@/assets/generated_images/sun_bleached_marina_lounge.png";
+import passportTexture from "@/assets/generated_images/passport_stamp_texture.png";
 import speedboat from "@assets/generated_images/luxury_speedboat_at_golden_hour.png";
 import poolside from "@assets/generated_images/desert_resort_poolside_sunset.png";
 import aerialLake from "@assets/generated_images/aerial_desert_lake_yacht_sunset.png";
@@ -372,40 +374,176 @@ function InspireGrid() {
 }
 
 function WhatThisIs() {
+  const prompts = [
+    {
+      title: "What if…",
+      text: "your next best day lands on a random Tuesday?",
+      testId: "prompt-whatif"
+    },
+    {
+      title: "When you…",
+      text: "say yes to the last-minute plan, everything gets lighter.",
+      testId: "prompt-whenyou"
+    },
+    {
+      title: "Imagine…",
+      text: "sun-bleached afternoons, dockside toasts, and nights that run long.",
+      testId: "prompt-imagine"
+    },
+    {
+      title: "You’ll feel…",
+      text: "that warm-breeze version of you show up again.",
+      testId: "prompt-youllfeel"
+    }
+  ];
+
   return (
-    <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain" data-testid="section-what">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            <img
-              src={heroIllustration}
-              alt="Desert surf scene"
-              className="w-full h-auto"
-            />
-          </motion.div>
-          
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
-              What This Is
-            </p>
-            <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-what-statement">
-              What if your next best day is on a random Tuesday?
-            </p>
-            <p className="font-sans text-sm text-navy/50 leading-relaxed" data-testid="text-what-detail">
-              When you join SYC, you don’t just get access—you get excuses. A reason to step outside, say yes, and end the night with sand on your shoes and a story worth repeating.
-              <span className="block mt-3">Imagine sunrise on the water, a last-minute road trip, or a dockside toast that turns strangers into friends. You’ll feel the warm-breeze version of yourself show up again.</span>
-            </p>
-          </motion.div>
+    <section className="relative py-24 md:py-32 overflow-hidden" data-testid="section-what">
+      <div className="absolute inset-0 pointer-events-none">
+        <img
+          src={passportTexture}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-[0.35]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-background/85 to-background" />
+      </div>
+
+      <div className="relative px-6 md:px-10 lg:px-14">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-12 gap-10 md:gap-12 items-start">
+            <motion.div
+              className="lg:col-span-5"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-flex items-center gap-3 rounded-full border border-navy/10 bg-white/60 backdrop-blur px-4 py-2 shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-sunset/80" aria-hidden="true" />
+                <p
+                  className="font-sans text-xs tracking-widest text-navy/50 uppercase"
+                  data-testid="label-what"
+                >
+                  What This Is
+                </p>
+              </div>
+
+              <h3
+                className="mt-6 font-display text-4xl md:text-5xl text-navy leading-[0.95] tracking-tight"
+                data-testid="text-what-statement"
+              >
+                A membership for people who don’t wait for vacation to feel alive.
+              </h3>
+
+              <p
+                className="mt-5 font-sans text-base md:text-lg text-navy/60 leading-relaxed"
+                data-testid="text-what-detail"
+              >
+                SYC is resort-casual and a little salt-stamped. A place where plans are optional, stories are guaranteed, and the best parts of the week can happen on purpose.
+              </p>
+
+              <div className="mt-8 grid gap-3">
+                {prompts.map((p) => (
+                  <div
+                    key={p.testId}
+                    className="rounded-2xl border border-navy/10 bg-white/70 backdrop-blur px-5 py-4 shadow-[0_10px_30px_-20px_rgba(10,25,52,0.35)]"
+                    data-testid={`card-${p.testId}`}
+                  >
+                    <p className="font-sans text-xs tracking-widest text-navy/50 uppercase" data-testid={`label-${p.testId}`}>
+                      {p.title}
+                    </p>
+                    <p className="mt-2 font-display text-xl md:text-2xl text-navy leading-snug" data-testid={`text-${p.testId}`}>
+                      {p.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="lg:col-span-7"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+              viewport={{ once: true }}
+            >
+              <div className="relative overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-xl">
+                <div className="absolute inset-0">
+                  <img
+                    src={sunBleachedMarina}
+                    alt="Sun-bleached marina lounge"
+                    className="h-full w-full object-cover"
+                    data-testid="img-what-marina"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy/55 via-navy/10 to-transparent" />
+                </div>
+
+                <div className="relative min-h-[420px] md:min-h-[520px] p-6 md:p-10 flex flex-col justify-end">
+                  <div className="max-w-xl">
+                    <p className="font-sans text-xs tracking-widest text-white/70 uppercase" data-testid="label-what-crew">
+                      The Crew
+                    </p>
+                    <p className="mt-3 font-display text-3xl md:text-4xl text-white leading-tight" data-testid="text-what-crew-title">
+                      Good taste. Great timing. Better stories.
+                    </p>
+                    <p className="mt-3 font-sans text-base md:text-lg text-white/80 leading-relaxed" data-testid="text-what-crew-detail">
+                      You bring the curiosity. We set the scene—water, sunset, a table that stays open, and a reason to say yes.
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {[
+                        { label: "Dockside hangs", id: "dockside" },
+                        { label: "Sunrise missions", id: "sunrise" },
+                        { label: "Last-minute getaways", id: "getaways" },
+                        { label: "Desert surf", id: "desert" }
+                      ].map((pill) => (
+                        <span
+                          key={pill.id}
+                          className="inline-flex items-center rounded-full bg-white/10 backdrop-blur px-4 py-2 text-xs tracking-widest uppercase text-white/85 border border-white/15"
+                          data-testid={`pill-what-${pill.id}`}
+                        >
+                          {pill.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-6 grid md:grid-cols-3 gap-4">
+                {[
+                  {
+                    title: "Access",
+                    text: "Invites, intros, and a calendar that knows when to leave space.",
+                    id: "access"
+                  },
+                  {
+                    title: "Atmosphere",
+                    text: "Resort-casual luxury with a wink—never stiff, always intentional.",
+                    id: "atmosphere"
+                  },
+                  {
+                    title: "Momentum",
+                    text: "More movement. More laughter. More \"how did that happen?\" nights.",
+                    id: "momentum"
+                  }
+                ].map((card) => (
+                  <div
+                    key={card.id}
+                    className="rounded-2xl border border-navy/10 bg-white/60 backdrop-blur p-5"
+                    data-testid={`card-what-${card.id}`}
+                  >
+                    <p className="font-sans text-xs tracking-widest text-navy/50 uppercase" data-testid={`label-what-${card.id}`}>
+                      {card.title}
+                    </p>
+                    <p className="mt-2 font-sans text-sm text-navy/60 leading-relaxed" data-testid={`text-what-${card.id}`}>
+                      {card.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
