@@ -47,30 +47,21 @@ function Header() {
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="flex items-center gap-3"
-        >
-          <div
-            className="rounded-full bg-white/90 backdrop-blur-md px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-white/30"
-            data-testid="nav-logo"
-          >
-            <img
-              src={logoSimple}
-              alt="Scottsdale Yacht Club"
-              className="h-7 md:h-8 w-auto"
-              data-testid="img-nav-logo"
-            />
-          </div>
-        </motion.div>
+        />
 
-        <motion.p
-          className="font-sans text-xs tracking-widest text-white/90 uppercase rounded-full bg-black/30 backdrop-blur-md px-3 py-2 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+        <motion.div
+          className="flex items-center gap-3"
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
-          data-testid="text-nav-est"
         >
-          Est. 1977
-        </motion.p>
+          <p
+            className="font-display text-white text-sm md:text-base tracking-[0.35em]"
+            data-testid="text-nav-syc77"
+          >
+            SYC77
+          </p>
+        </motion.div>
       </nav>
     </header>
   );
