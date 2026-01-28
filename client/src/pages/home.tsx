@@ -1,6 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import logoSimple from "@assets/SYC_Logo_PNG_1768511743308.png";
 import heroIllustration from "@assets/1000011251_1768245810034.png";
 import waterskiLady from "@assets/1000011259_1768245810017.png";
 import sunsetScene from "@assets/1000011245_1768245810015.png";
@@ -15,6 +14,9 @@ import friendsFun from "@assets/generated_images/friends_laughing_at_desert_suns
 import bigBrothers from "@assets/stock_images/big_brothers_big_sis_4c54bf07.jpg";
 import feedingAmerica from "@assets/stock_images/feeding_america_logo_e8e36372.jpg";
 import bestFriends from "@assets/stock_images/best_friends_animal__63f19bd0.jpg";
+import essentialsFlatlay from "@assets/generated_images/adventure_artifacts_flatlay_with_map_and_polaroids.png";
+
+const logoSimple = "/syc-logo.png";
 
 export default function Home() {
   return (
@@ -39,25 +41,33 @@ export default function Home() {
 
 function Header() {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 mix-blend-difference pointer-events-none">
-      <nav className="px-6 py-5 md:px-10 lg:px-14 flex justify-between items-center pointer-events-auto">
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+    <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+      <nav className="px-6 py-4 md:px-10 lg:px-14 flex justify-between items-center pointer-events-auto">
+        <motion.div
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          className="flex items-center gap-3"
         >
-          <p 
-            className="font-display text-white text-lg tracking-wide italic"
+          <div
+            className="rounded-full bg-white/90 backdrop-blur-md px-3 py-2 shadow-[0_10px_30px_rgba(0,0,0,0.25)] border border-white/30"
             data-testid="nav-logo"
           >
-            SYC
-          </p>
+            <img
+              src={logoSimple}
+              alt="Scottsdale Yacht Club"
+              className="h-7 md:h-8 w-auto"
+              data-testid="img-nav-logo"
+            />
+          </div>
         </motion.div>
-        <motion.p 
-          className="font-sans text-xs tracking-widest text-white/80 uppercase"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+
+        <motion.p
+          className="font-sans text-xs tracking-widest text-white/90 uppercase rounded-full bg-black/30 backdrop-blur-md px-3 py-2 border border-white/15 shadow-[0_10px_30px_rgba(0,0,0,0.25)]"
+          initial={{ opacity: 0, y: -6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          data-testid="text-nav-est"
         >
           Est. 1977
         </motion.p>
@@ -70,7 +80,7 @@ function HeroSection() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
   const logoY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
@@ -78,10 +88,7 @@ function HeroSection() {
 
   return (
     <section ref={ref} className="relative h-screen w-full overflow-hidden" data-testid="section-hero">
-      <motion.div 
-        className="absolute inset-0"
-        style={{ y }}
-      >
+      <motion.div className="absolute inset-0" style={{ y }}>
         <img
           src={heroBackground}
           alt="Desert lake at golden hour"
@@ -89,16 +96,13 @@ function HeroSection() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
       </motion.div>
-      
+
       <div className="absolute inset-0 flex items-end justify-center pb-24 md:pb-32 px-6 pointer-events-none">
-        <motion.div 
-          className="text-center w-full"
-          style={{ y: logoY, opacity }}
-        >
+        <motion.div className="text-center w-full" style={{ y: logoY, opacity }}>
           <motion.img
             src={logoSimple}
             alt="Scottsdale Yacht Club"
-            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto drop-shadow-lg opacity-90"
+            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto drop-shadow-[0_18px_60px_rgba(0,0,0,0.45)]"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
@@ -121,13 +125,16 @@ function FeelingSplit() {
           transition={{ duration: 0.9 }}
           viewport={{ once: true }}
         >
-          <h2 className="font-display text-4xl md:text-6xl lg:text-7xl text-navy leading-[0.9] tracking-tight" data-testid="text-feeling-main">
+          <h2
+            className="font-display text-4xl md:text-6xl lg:text-7xl text-navy leading-[0.9] tracking-tight"
+            data-testid="text-feeling-main"
+          >
             Let life surprise you again.
           </h2>
         </motion.div>
-        
+
         <div className="grid md:grid-cols-12 gap-8 md:gap-12 items-start">
-          <motion.div 
+          <motion.div
             className="md:col-span-5"
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -138,8 +145,8 @@ function FeelingSplit() {
               Somewhere between a country club and a dive bar. An adventure that proves you really can have it all.
             </p>
           </motion.div>
-          
-          <motion.div 
+
+          <motion.div
             className="md:col-span-7"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -169,14 +176,8 @@ function FullBleedImage({ src, alt, overlay = false }: { src: string; alt: strin
         transition={{ duration: 1.2 }}
         viewport={{ once: true }}
       >
-        <img
-          src={src}
-          alt={alt}
-          className="h-full w-full object-cover"
-        />
-        {overlay && (
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-        )}
+        <img src={src} alt={alt} className="h-full w-full object-cover" />
+        {overlay && <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />}
       </motion.div>
     </section>
   );
@@ -200,7 +201,7 @@ function LifestyleGrid() {
               className="h-full w-full object-cover hover:scale-105 transition-transform duration-700"
             />
           </motion.div>
-          
+
           <motion.div
             className="flex items-center justify-center p-8 md:p-12"
             initial={{ opacity: 0, y: 20 }}
@@ -209,7 +210,10 @@ function LifestyleGrid() {
             viewport={{ once: true }}
           >
             <div className="text-center md:text-left">
-              <p className="font-display text-xl md:text-2xl text-navy leading-relaxed" data-testid="text-lifestyle">
+              <p
+                className="font-display text-xl md:text-2xl text-navy leading-relaxed"
+                data-testid="text-lifestyle"
+              >
                 Better relationships, more laughter, purpose, new destinations...
               </p>
               <p className="font-display text-xl md:text-2xl text-navy mt-4 font-bold leading-relaxed">
@@ -225,14 +229,29 @@ function LifestyleGrid() {
 
 function TheCode() {
   const items = [
-    { title: "On Purpose", text: "It’s not found in a seminar. It’s found at the end of a dock, in a conversation that goes all night, or halfway up a mountain you didn't think you could climb." },
-    { title: "On Happiness", text: "Less waiting, more making. The infectious laugh, the generous pour, and the art of bringing the sunshine with you wherever you go." },
-    { title: "On Living", text: "Turn off the autopilot. Take the long way home. Say yes to the things that scare you just a little bit." },
-    { title: "On Wealth", text: "Money matters, but it's just the ticket to the show. Real wealth is found in memories, relationships, and the luxury of time." }
+    {
+      title: "On Purpose",
+      text: "It’s not found in a seminar. It’s found at the end of a dock, in a conversation that goes all night, or halfway up a mountain you didn't think you could climb.",
+    },
+    {
+      title: "On Happiness",
+      text: "Less waiting, more making. The infectious laugh, the generous pour, and the art of bringing the sunshine with you wherever you go.",
+    },
+    {
+      title: "On Living",
+      text: "Turn off the autopilot. Take the long way home. Say yes to the things that scare you just a little bit.",
+    },
+    {
+      title: "On Wealth",
+      text: "Money matters, but it's just the ticket to the show. Real wealth is found in memories, relationships, and the luxury of time.",
+    },
   ];
 
   return (
-    <section className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain border-t border-navy/5" data-testid="section-code">
+    <section
+      className="py-24 md:py-32 px-6 md:px-10 lg:px-14 grain border-t border-navy/5"
+      data-testid="section-code"
+    >
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 md:gap-8">
           {items.map((item, i) => (
@@ -244,9 +263,7 @@ function TheCode() {
               viewport={{ once: true }}
             >
               <p className="font-display text-2xl text-navy mb-4 italic">{item.title}</p>
-              <p className="font-sans text-base md:text-lg text-navy/70 leading-relaxed">
-                {item.text}
-              </p>
+              <p className="font-sans text-base md:text-lg text-navy/70 leading-relaxed">{item.text}</p>
             </motion.div>
           ))}
         </div>
@@ -254,37 +271,6 @@ function TheCode() {
     </section>
   );
 }
-
-function ParallaxQuote() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"]
-  });
-  const y = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
-
-  return (
-    <section ref={ref} className="py-32 md:py-48 px-6 overflow-hidden grain" data-testid="section-quote">
-      <motion.div 
-        className="max-w-4xl mx-auto text-center"
-        style={{ y }}
-      >
-        <motion.p
-          className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/80 italic leading-relaxed"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-          data-testid="text-quote"
-        >
-          "Everyone wins everyday... most people just don't notice."
-        </motion.p>
-      </motion.div>
-    </section>
-  );
-}
-
-import essentialsFlatlay from "@assets/generated_images/adventure_artifacts_flatlay_with_map_and_polaroids.png";
 
 function GetStarted() {
   return (
@@ -300,11 +286,12 @@ function GetStarted() {
           >
             <img
               src={essentialsFlatlay}
-              alt="Yacht Club Membership Key"
+              alt="Adventure artifacts"
               className="w-full h-auto shadow-xl rounded-sm"
+              data-testid="img-membership-artifacts"
             />
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -312,19 +299,25 @@ function GetStarted() {
             viewport={{ once: true }}
             className="order-1 md:order-2"
           >
-            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
+            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6" data-testid="text-membership-kicker">
               The Membership
             </p>
-            <h3 className="font-display text-3xl md:text-4xl text-navy leading-tight mb-6">
+            <h3
+              className="font-display text-3xl md:text-4xl text-navy leading-tight mb-6"
+              data-testid="text-membership-title"
+            >
               Your ticket to the unexpected.
             </h3>
-            <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8">
+            <p className="font-sans text-lg text-navy/70 leading-relaxed mb-8" data-testid="text-membership-body">
               It’s a pact to say yes. To midnight drives, sunrise hikes, and stories you'll tell for the rest of your life. We provide the spark, you bring the fire.
             </p>
-            <button className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300">
+            <button
+              className="px-8 py-4 bg-navy text-white font-sans text-sm tracking-widest uppercase hover:bg-navy/90 transition-colors duration-300"
+              data-testid="button-apply-membership"
+            >
               Apply for Membership
             </button>
-            <p className="mt-6 font-display text-lg text-navy/80 italic">
+            <p className="mt-6 font-display text-lg text-navy/80 italic" data-testid="text-membership-sub">
               Start Your Adventure and Awaken Possibility
             </p>
           </motion.div>
@@ -334,39 +327,28 @@ function GetStarted() {
   );
 }
 
-function InspireGrid() {
-  const panels = [
-    {
-      img: convertibleSunset,
-      title: "Break Away",
-      subtitle: "Why wait for 'someday'?"
-    },
-    {
-      img: poolsideCheers,
-      title: "Come Together",
-      subtitle: "Good company makes the journey."
-    },
-    {
-      img: desertFirepit,
-      title: "Stay Awhile",
-      subtitle: "This is what you've been working for."
-    }
-  ];
+function ParallaxQuote() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["20%", "-20%"]);
 
   return (
-    <section className="py-2 grain">
-      <div className="flex flex-col md:grid md:grid-cols-3 h-auto md:h-[80vh]">
-        {panels.map((panel, i) => (
-          <div key={i} className="relative h-[50vh] md:h-full w-full group overflow-hidden border-b md:border-b-0 md:border-r border-white/10 last:border-b-0 last:border-r-0">
-             <img src={panel.img} alt={panel.title} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"/>
-             <div className="absolute inset-0 bg-navy/20 group-hover:bg-navy/10 transition-colors duration-500" />
-             <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6">
-                <h3 className="font-display text-3xl text-white drop-shadow-md opacity-90 group-hover:opacity-100 transition-opacity transform translate-y-4 group-hover:translate-y-0 duration-500">{panel.title}</h3>
-                <p className="font-sans text-sm tracking-widest text-white/80 uppercase mt-2 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0 delay-100">{panel.subtitle}</p>
-             </div>
-          </div>
-        ))}
-      </div>
+    <section ref={ref} className="py-32 md:py-48 px-6 overflow-hidden grain" data-testid="section-quote">
+      <motion.div className="max-w-4xl mx-auto text-center" style={{ y }}>
+        <motion.p
+          className="font-display text-3xl md:text-4xl lg:text-5xl text-navy/80 italic leading-relaxed"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: true }}
+          data-testid="text-quote"
+        >
+          "Everyone wins everyday... most people just don't notice."
+        </motion.p>
+      </motion.div>
     </section>
   );
 }
@@ -382,22 +364,16 @@ function WhatThisIs() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <img
-              src={heroIllustration}
-              alt="Desert surf scene"
-              className="w-full h-auto"
-            />
+            <img src={heroIllustration} alt="Desert surf scene" className="w-full h-auto" />
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
-              What This Is
-            </p>
+            <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">What This Is</p>
             <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-what-statement">
               Adventures. Tall tales. Cold drinks. Good friends.
             </p>
@@ -415,18 +391,16 @@ function ObjectsSection() {
   return (
     <section className="py-20 md:py-28 grain" data-testid="section-objects">
       <div className="max-w-6xl mx-auto px-6 md:px-10">
-        <motion.div 
+        <motion.div
           className="mb-12"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
         >
-          <p className="font-sans text-xs tracking-widest text-navy/40 uppercase">
-            Objects
-          </p>
+          <p className="font-sans text-xs tracking-widest text-navy/40 uppercase">Objects</p>
         </motion.div>
-        
+
         <div className="grid md:grid-cols-3 gap-8 items-end">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -438,11 +412,9 @@ function ObjectsSection() {
             <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mb-4" data-testid="text-objects-title">
               Things for people who show up.
             </p>
-            <p className="font-sans text-sm text-navy/50">
-              Hats. Bags. Things that go places with you.
-            </p>
+            <p className="font-sans text-sm text-navy/50">Hats. Bags. Things that go places with you.</p>
           </motion.div>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -480,24 +452,22 @@ function Access() {
             data-testid="img-access-logo"
           />
         </motion.div>
-        
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">
-            Access
-          </p>
+          <p className="font-sans text-xs tracking-widest text-navy/40 uppercase mb-6">Access</p>
           <p className="font-display text-2xl md:text-3xl text-navy leading-relaxed mb-3" data-testid="text-access-statement">
             Membership is quiet.
           </p>
           <p className="font-sans text-base text-navy/50 mb-10" data-testid="text-access-subtext">
             By introduction or inquiry.
           </p>
-          <a 
-            href="mailto:hello@scottsdaleyachtclub.com" 
+          <a
+            href="mailto:hello@scottsdaleyachtclub.com"
             className="inline-block font-sans text-base text-navy hover:text-sunset transition-colors duration-300 border-b-2 border-navy/20 hover:border-sunset pb-1"
             data-testid="link-contact"
           >
@@ -511,7 +481,10 @@ function Access() {
 
 function Continuity() {
   return (
-    <section className="py-20 md:py-28 px-6 md:px-10 lg:px-14 border-t border-navy/10 grain" data-testid="section-continuity">
+    <section
+      className="py-20 md:py-28 px-6 md:px-10 lg:px-14 border-t border-navy/10 grain"
+      data-testid="section-continuity"
+    >
       <div className="max-w-xl mx-auto text-center">
         <motion.p
           className="font-display text-2xl md:text-3xl text-navy/80 italic leading-relaxed"
@@ -530,7 +503,10 @@ function Continuity() {
 
 function Contribution() {
   return (
-    <section className="py-20 md:py-28 px-6 md:px-10 lg:px-14 grain border-t border-navy/10 bg-navy/5" data-testid="section-contribution">
+    <section
+      className="py-20 md:py-28 px-6 md:px-10 lg:px-14 grain border-t border-navy/10 bg-navy/5"
+      data-testid="section-contribution"
+    >
       <div className="max-w-4xl mx-auto text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -540,35 +516,23 @@ function Contribution() {
           className="mb-16"
         >
           <p className="font-display text-xl md:text-2xl text-navy leading-relaxed italic">
-            Contribution changes how you feel and see the world. 
+            Contribution changes how you feel and see the world.
           </p>
           <p className="font-display text-xl md:text-2xl text-navy leading-relaxed mt-2">
             Helping create opportunities to live bigger, better, and bolder.
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           className="flex flex-wrap justify-center items-center gap-12 md:gap-20 grayscale opacity-80 mix-blend-multiply"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 0.8 }}
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          <img 
-            src={bigBrothers} 
-            alt="Big Brothers Big Sisters" 
-            className="h-12 md:h-16 w-auto object-contain"
-          />
-          <img 
-            src={feedingAmerica} 
-            alt="Feeding America" 
-            className="h-12 md:h-16 w-auto object-contain"
-          />
-          <img 
-            src={bestFriends} 
-            alt="Best Friends Animal Society" 
-            className="h-12 md:h-16 w-auto object-contain"
-          />
+          <img src={bigBrothers} alt="Big Brothers Big Sisters" className="h-12 md:h-16 w-auto object-contain" />
+          <img src={feedingAmerica} alt="Feeding America" className="h-12 md:h-16 w-auto object-contain" />
+          <img src={bestFriends} alt="Best Friends Animal Society" className="h-12 md:h-16 w-auto object-contain" />
         </motion.div>
       </div>
     </section>
@@ -584,17 +548,14 @@ function Footer() {
             <p className="font-display text-xl text-white/90 italic mb-2" data-testid="footer-logo">
               Scottsdale Yacht Club
             </p>
-            <p className="font-sans text-xs text-white/40">
-              Arizona · Since 1977
-            </p>
+            <p className="font-sans text-xs text-white/40">Arizona · Since 1977</p>
           </div>
           <div className="flex flex-col md:items-end gap-2">
-            <p className="font-sans text-sm text-white/50 tracking-wide">
-              Desert Surf & Sunsets
-            </p>
-            <a 
-              href="mailto:hello@scottsdaleyachtclub.com" 
+            <p className="font-sans text-sm text-white/50 tracking-wide">Desert Surf & Sunsets</p>
+            <a
+              href="mailto:hello@scottsdaleyachtclub.com"
               className="font-sans text-xs text-white/40 hover:text-white/70 transition-colors"
+              data-testid="link-footer-email"
             >
               hello@scottsdaleyachtclub.com
             </a>
