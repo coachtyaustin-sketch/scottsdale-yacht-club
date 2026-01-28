@@ -42,21 +42,18 @@ export default function Home() {
 function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
-      <nav className="px-6 py-4 md:px-10 lg:px-14 flex justify-between items-center pointer-events-auto">
-        <motion.div
-          initial={{ opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        />
+      <div className="absolute inset-0 h-20 md:h-24 bg-gradient-to-b from-black/55 via-black/15 to-transparent" />
+      <div className="absolute inset-0 h-20 md:h-24 backdrop-blur-[2px]" />
 
+      <nav className="relative px-6 py-4 md:px-10 lg:px-14 flex justify-end items-center pointer-events-auto">
         <motion.div
-          className="flex items-center gap-3"
+          className="flex items-center"
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.15 }}
         >
           <p
-            className="font-display text-white text-sm md:text-base tracking-[0.35em]"
+            className="font-display text-white text-sm md:text-base tracking-[0.35em] drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)]"
             data-testid="text-nav-syc77"
           >
             SYC77
@@ -93,7 +90,8 @@ function HeroSection() {
           <motion.img
             src={logoSimple}
             alt="Scottsdale Yacht Club"
-            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto drop-shadow-[0_18px_60px_rgba(0,0,0,0.45)]"
+            className="w-full max-w-xl md:max-w-3xl h-auto mx-auto drop-shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
+            style={{ filter: "drop-shadow(0 2px 0 rgba(0,0,0,0.25)) drop-shadow(0 26px 70px rgba(0,0,0,0.65))" }}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
